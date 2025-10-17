@@ -30,25 +30,24 @@ public class CharacterController {
         return new ResponseEntity<>(createdCharacter, HttpStatus.CREATED);
     }
 
-    // ✅ MÉTODO AÑADIDO: Endpoint para ACTUALIZAR (EDITAR) un personaje
+
     @PutMapping("/{id}")
     public ResponseEntity<CharacterDTO> updateCharacter(@PathVariable Long id, @Valid @RequestBody CharacterDTO characterDTO) {
         CharacterDTO updatedCharacter = characterService.updateCharacter(id, characterDTO);
-        return new ResponseEntity<>(updatedCharacter, HttpStatus.OK); // Devuelve 200 OK
+        return new ResponseEntity<>(updatedCharacter, HttpStatus.OK);
     }
 
-    // ✅ MÉTODO AÑADIDO: Endpoint para ELIMINAR un personaje
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCharacter(@PathVariable Long id) {
         characterService.deleteCharacter(id);
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT); // Devuelve 204 No Content
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
-    // Inside your CharacterController.java class
+
 
     @PostMapping("/mass-insert")
     public ResponseEntity<Void> massInsert(@RequestBody DataMassiveDTO dataMassiveDTO) {
         characterService.performMassiveInsert(dataMassiveDTO);
-        // For a successful operation that doesn't need to return data, 204 No Content is a good choice.
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }

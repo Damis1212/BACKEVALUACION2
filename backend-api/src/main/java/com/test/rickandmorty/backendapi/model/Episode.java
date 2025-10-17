@@ -22,9 +22,9 @@ public class Episode {
     private String airDate;
     private String episode;
 
-    // ✅ CORRECCIÓN: La relación es con un Set de 'Character'.
+
     @ManyToMany(mappedBy = "episodes")
-    @EqualsAndHashCode.Exclude // Evita problemas de recursión
-    @ToString.Exclude // Evita problemas de recursión
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
     private Set<Character> characters = new HashSet<>();
 }

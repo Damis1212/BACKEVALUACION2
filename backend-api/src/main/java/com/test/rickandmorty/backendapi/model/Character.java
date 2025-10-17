@@ -37,14 +37,14 @@ public class Character {
     @JoinColumn(name = "location_id")
     private Location location;
 
-    // ✅ CORRECCIÓN: La relación es con un Set de 'Episode', no de 'Character'.
+
     @ManyToMany(cascade = { CascadeType.PERSIST, CascadeType.MERGE })
     @JoinTable(
             name = "character_episode",
             joinColumns = @JoinColumn(name = "character_id"),
             inverseJoinColumns = @JoinColumn(name = "episode_id")
     )
-    @EqualsAndHashCode.Exclude // Evita problemas de recursión
-    @ToString.Exclude // Evita problemas de recursión
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
     private Set<Episode> episodes = new HashSet<>();
 }

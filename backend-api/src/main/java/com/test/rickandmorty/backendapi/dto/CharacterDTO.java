@@ -2,7 +2,7 @@ package com.test.rickandmorty.backendapi.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
-import java.util.Set; // Importamos Set
+import java.util.Set;
 
 @Data
 public class CharacterDTO {
@@ -21,7 +21,7 @@ public class CharacterDTO {
     @NotBlank(message = "El género no puede estar vacío")
     private String gender;
 
-    private String type; // No es obligatorio
+    private String type;
 
     @NotBlank(message = "El origen no puede estar vacío")
     private String origin;

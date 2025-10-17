@@ -16,20 +16,20 @@ public class WebConfig {
 
     @Bean
     public FilterRegistrationBean<CorsFilter> corsFilter() {
-        // 1. Creamos la configuración de CORS
+
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(List.of("http://localhost:3000"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
 
-        // 2. Aplicamos esta configuración a todas las rutas bajo /api/
+
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/**", config);
 
-        // 3. Creamos el bean del filtro y le damos la máxima prioridad
+
         FilterRegistrationBean<CorsFilter> bean = new FilterRegistrationBean<>(new CorsFilter(source));
-        bean.setOrder(Ordered.HIGHEST_PRECEDENCE); // ¡Esta es la clave!
+        bean.setOrder(Ordered.HIGHEST_PRECEDENCE);
 
         return bean;
     }

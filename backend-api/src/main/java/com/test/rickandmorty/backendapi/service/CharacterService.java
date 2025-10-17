@@ -28,9 +28,7 @@ public class CharacterService {
     @Autowired private LocationRepository locationRepository;
     @Autowired private EpisodeRepository episodeRepository;
 
-    /**
-     * Obtiene todos los personajes de la base de datos.
-     */
+
     public List<CharacterDTO> getAllCharacters() {
         log.info("Solicitud para obtener todos los personajes.");
         return characterRepository.findAll()
@@ -39,9 +37,7 @@ public class CharacterService {
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Crea un nuevo personaje.
-     */
+
     @Transactional
     public CharacterDTO createCharacter(CharacterDTO characterDTO) {
         log.info("Iniciando creación de personaje con nombre: {}", characterDTO.getName());
@@ -58,9 +54,7 @@ public class CharacterService {
         return convertToDTO(savedCharacter);
     }
 
-    /**
-     * Actualiza un personaje existente.
-     */
+
     @Transactional
     public CharacterDTO updateCharacter(Long id, CharacterDTO characterDTO) {
         log.info("Iniciando actualización para personaje con ID: {}", id);
@@ -68,7 +62,6 @@ public class CharacterService {
         Character existingCharacter = characterRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Personaje no encontrado con id: " + id));
 
-        // Actualiza los campos
         existingCharacter.setName(characterDTO.getName());
         existingCharacter.setStatus(characterDTO.getStatus());
         existingCharacter.setSpecies(characterDTO.getSpecies());
@@ -91,9 +84,7 @@ public class CharacterService {
         return convertToDTO(updatedCharacter);
     }
 
-    /**
-     * Elimina un personaje y limpia las ubicaciones huérfanas.
-     */
+
     @Transactional
     public void deleteCharacter(Long id) {
         log.info("Iniciando eliminación para personaje con ID: {}", id);
@@ -118,7 +109,7 @@ public class CharacterService {
         }
     }
 
-    // --- Métodos de Ayuda para Conversión (DTO <-> Entidad) ---
+
 
     private CharacterDTO convertToDTO(Character character) {
         CharacterDTO dto = new CharacterDTO();
@@ -179,26 +170,25 @@ public class CharacterService {
             return locationRepository.save(newLocation);
         });
     }
-    // Inside your CharacterService.java class
 
-    @Transactional // Ensures that all database operations complete successfully, or none do.
+
+    @Transactional
     public void performMassiveInsert(DataMassiveDTO data) {
         log.info("Iniciando proceso de inserción masiva...");
 
-        // 1. Save all locations first, as characters depend on them.
-        // The .saveAll() method is highly efficient for saving lists.
+
         if (data.getLocations() != null && !data.getLocations().isEmpty()) {
             locationRepository.saveAll(data.getLocations());
             log.info("{} ubicaciones guardadas o actualizadas.", data.getLocations().size());
         }
 
-        // 2. Save all episodes.
+
         if (data.getEpisodes() != null && !data.getEpisodes().isEmpty()) {
             episodeRepository.saveAll(data.getEpisodes());
             log.info("{} episodios guardados o actualizados.", data.getEpisodes().size());
         }
 
-        // 3. Save all characters.
+
         if (data.getCharacters() != null && !data.getCharacters().isEmpty()) {
             characterRepository.saveAll(data.getCharacters());
             log.info("{} personajes guardados o actualizados.", data.getCharacters().size());
